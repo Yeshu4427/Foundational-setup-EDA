@@ -1,0 +1,48 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Sample Data
+data = {
+    'product': ['phone', 'laptop', 'tablet', 'phone', 'laptop'],
+    'sales': [20000, 50000, 25000, 20000, np.nan],
+    'quality': [5, 10, 8, 5, 10],
+    'category': ['electronics', 'electronics', 'electronics',
+                 'electronics', 'electronics']
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+print("\nCleaned Dataset:")
+print(df)
+
+print("\nSummary Statistics:")
+print(df.describe())
+plt.figure(figsize=(5,3))
+plt.hist(df['sales'], bins=5)
+plt.title("Sales Distribution")
+plt.xlabel("Sales")
+plt.ylabel("Frequency")
+plt.show()
+plt.figsize(figsize=(5,3))
+sns.boxplot(x=df['sales'])
+plt.title("Sales Boxplot")
+plt.show()
+plt.figsize(figsize=(5,3))
+df.groupby('product')['sales'].mean().plot(kind='bar')
+plt.title("Average Sales by Product")
+plt.ylabel("Sales")
+plt.show()
+plt.figure(figsize=(4,3))
+sns.heatmap(df[['sales', 'quality']].corr(),
+            annot=True, cmap='coolwarm')
+plt.title("Correlation Heatmap")
+plt.show()
+
+df.to_csv("cleaned_sales_data.csv", index=False)
+
+print("\nTask Completed Successfully!")
